@@ -3,11 +3,12 @@
   "version": "0.0.0",
   "private": true,
   "exports": {
+    "./styles.css": "./src/styles.css",
+    "./utils": "./src/utils.ts",
     "./*": "./src/*.tsx"
   },
   "scripts": {
     "lint": "eslint . --max-warnings 0",
-    "generate:component": "turbo gen react-component",
     "check-types": "tsc --noEmit"
   },
   "devDependencies": {
@@ -20,7 +21,10 @@
     "typescript": "7.0.2"
   },
   "dependencies": {
+    "@heyroam/tailwind-config": "*",
+    "clsx": "^2.1.1",
     "react": "19.2.8",
-    "react-dom": "19.2.8"
+    "react-dom": "19.2.8",
+    "tailwind-merge": "^3.7.3"
   }
 }
