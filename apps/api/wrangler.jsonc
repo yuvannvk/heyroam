@@ -5,5 +5,13 @@
   "compatibility_date": "2026-12-27",
   "observability": {
     "enabled": true
+  },
+  "vars": {
+    "CLERK_PUBLISHABLE_KEY": "pk_test_dW5pcXVlLWJlZXRsZS05ODgwLmNsZXJrLmFjY291bnRzLmRldiQ"
+  },
+  "secrets": {
+    "required": [
+      "CLERK_SECRET_KEY"
+    ]
   }
 }

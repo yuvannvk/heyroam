@@ -8,6 +8,7 @@
     "typecheck": "wrangler types --env-interface CloudflareBindings && tsc"
   },
   "dependencies": {
+    "@clerk/hono": "^1.0.9",
     "hono": "^5.0.0"
   },
   "devDependencies": {
