@@ -4,8 +4,9 @@ Monorepo for Roam — a travel app with a Next.js frontend and a Hono API on Clo
 
 ## Layout
 
-- `apps/web` — Next.js 16 (App Router) frontend. Clerk auth, Tailwind v4, deployed separately.
+- `apps/www` — Next.js 16 (App Router) frontend. Clerk auth, Tailwind v4, deployed separately.
 - `apps/api` — Hono API on Cloudflare Workers via Wrangler. Clerk JWT verification, CORS for the web app.
+- `packages/db` — `@repo/db`, Drizzle ORM schema + Turso (libSQL) migrations for the API database.
 - `packages/ui` — `@repo/ui`, the Roam component library (Button, Card, Code). Styled with the shared design tokens.
 - `packages/tailwind-config` — `@heyroam/tailwind-config`, the single source of truth for design tokens (Vercel/Geist palette, Allo font, dark mode via `.dark` class) and the shared PostCSS/Tailwind config.
 - `packages/typescript-config`, `packages/eslint-config` — shared configs.
@@ -20,7 +21,7 @@ bun run lint
 bun run check-types
 ```
 
-Run a single app from its directory, e.g. `cd apps/web && bun run dev` (Next.js on :3000) or `cd apps/api && bun run dev` (wrangler on :8787).
+Run a single app from its directory, e.g. `cd apps/www && bun run dev` (Next.js on :3000) or `cd apps/api && bun run dev` (wrangler on :8787).
 
 ## Conventions
 

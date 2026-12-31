@@ -24,6 +24,7 @@ The commands below are written for npm. If the project has a `pnpm-lock.yaml`, `
 - **Non-sensitive config** → `"vars"` in `wrangler.jsonc`. Values are committed and appear as literal types in the generated `CloudflareBindings`.
 - **Secrets** → declare the name in `"secrets": { "required": [...] }` in `wrangler.jsonc`. The value goes in `.dev.vars` locally and is set with `wrangler secret put NAME` for deployed environments. Never put secret values in `wrangler.jsonc`.
 - **Resources** (KV, D1, R2, Queues, etc.) → their dedicated keys in `wrangler.jsonc` (e.g. `kv_namespaces`, `d1_databases`, `r2_buckets`). Resource IDs are optional — Wrangler auto-provisions locally and writes IDs back on deploy.
+- **Turso** → `TURSO_DATABASE_URL` is a `vars` entry; `TURSO_AUTH_TOKEN` is in `secrets.required` (local value in `.dev.vars`, production via `wrangler secret put TURSO_AUTH_TOKEN`). Schema and migrations live in `packages/db` (Drizzle ORM + `@libsql/client`, `drizzle/` output). Generate with `bun run db:generate` in `packages/db`; apply with `TURSO_DATABASE_URL=... TURSO_AUTH_TOKEN=... bunx drizzle-kit migrate` from `packages/db`. Query through `createDb({ url, authToken })` from `@repo/db` — never construct the client in route code. `GET /user` upserts the caller's Clerk profile into `users` — that row is the user's default personal account.
 - **Environments** → use `["env.<name>"]` blocks for staging/production overrides; `vars` and bindings are non-inheritable and must be repeated per environment.
 - After changing `wrangler.jsonc`, run `npm run typecheck` — it regenerates `worker-configuration.d.ts` via `wrangler types`. Use the generated `CloudflareBindings` type everywhere: `new Hono<{ Bindings: CloudflareBindings }>()`. If a binding is missing from the generated type, the config is wrong — fix `wrangler.jsonc`, don't hand-write the type.
 
@@ -32,9 +33,9 @@ The commands below are written for npm. If the project has a `pnpm-lock.yaml`, `
 Clerk auth is via `@clerk/hono`: `clerkMiddleware()` on all routes, `getAuth(c)` in handlers, `c.get('clerk')` for the Backend API client.
 
 - `CLERK_PUBLISHABLE_KEY` is a `vars` entry in `wrangler.jsonc` — publishable keys are public by design.
-- `CLERK_SECRET_KEY` is in `secrets.required`; its local value in `.dev.vars` is copied from `apps/web/.env.local`, and production uses `wrangler secret put CLERK_SECRET_KEY`.
+- `CLERK_SECRET_KEY` is in `secrets.required`; its local value in `.dev.vars` is copied from `apps/www/.env.local`, and production uses `wrangler secret put CLERK_SECRET_KEY`.
 - Both keys appear in the generated `CloudflareBindings` type automatically.
-- The web app calls this API cross-origin (`localhost:3000` → `localhost:8787`), so `hono/cors` allows that origin with the `Authorization` header. `apps/web/lib/api.ts` (`useApi()`) attaches the Clerk session token as a Bearer token via `getToken()`. When the API gets a production domain, add it to the CORS origin list.
+- The web app calls this API cross-origin (`localhost:3000` → `localhost:8787`), so `hono/cors` allows that origin with the `Authorization` header. `apps/www/lib/api.ts` (`useApi()`) attaches the Clerk session token as a Bearer token via `getToken()`. When the API gets a production domain, add it to the CORS origin list.
 
 ## Hono CLI
 
