@@ -16,7 +16,7 @@ export function ThemeToggle() {
       aria-label="Toggle theme"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
     >
-      {mounted && resolvedTheme === "dark" ? "Light" : "Dark"}
+      {mounted ? (resolvedTheme === "dark" ? "Light" : "Dark") : "Theme"}
     </Button>
   );
 }

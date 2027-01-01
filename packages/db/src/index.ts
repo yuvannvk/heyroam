@@ -1,16 +1,13 @@
-import { createClient } from '@libsql/client'
-import { drizzle } from 'drizzle-orm/libsql'
-import type { LibSQLDatabase } from 'drizzle-orm/libsql'
+import { drizzle } from 'drizzle-orm/neon-http'
 import * as schema from './schema'
 
 export interface DbConfig {
-  url: string
-  authToken: string
+  connectionString: string
 }
 
-export function createDb({ url, authToken }: DbConfig) {
-  return drizzle(createClient({ url, authToken }), { schema })
+export function createDb({ connectionString }: DbConfig) {
+  return drizzle(connectionString, { schema })
 }
 
-export type Db = LibSQLDatabase<typeof schema>
+export type Db = ReturnType<typeof createDb>
 export * from './schema'

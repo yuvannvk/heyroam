@@ -9,7 +9,6 @@
   },
   "dependencies": {
     "@clerk/hono": "^1.0.9",
-    "@libsql/client": "^0.18.0",
     "@repo/db": "*",
     "drizzle-orm": "^0.45.4",
     "hono": "^5.0.0"

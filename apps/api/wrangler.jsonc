@@ -7,13 +7,12 @@
     "enabled": true
   },
   "vars": {
-    "CLERK_PUBLISHABLE_KEY": "pk_test_dW5pcXVlLWJlZXRsZS05ODgwLmNsZXJrLmFjY291bnRzLmRldiQ",
-    "TURSO_DATABASE_URL": ""
+    "CLERK_PUBLISHABLE_KEY": "pk_test_dW5pcXVlLWJlZXRsZS05ODgwLmNsZXJrLmFjY291bnRzLmRldiQ"
   },
   "secrets": {
     "required": [
       "CLERK_SECRET_KEY",
-      "TURSO_AUTH_TOKEN"
+      "DATABASE_URL"
     ]
   }
 }

@@ -4,7 +4,7 @@ import { Suspense } from "react";
 export default function SignUpPage() {
   return (
     <div className="flex min-h-dvh items-center justify-center">
-      <Suspense>
+      <Suspense fallback={null}>
         <SignUp />
       </Suspense>
     </div>

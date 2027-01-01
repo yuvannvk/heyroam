@@ -49,6 +49,20 @@
       "source": "lobehub/lobehub",
       "sourceType": "github"
     },
+    "hono": {
+      "commit": "e54ce51f6effaeb574ebd2629e89e086e14a2db3",
+      "computedHash": "b9aa6ed86fce02216f2f43c4b5c651ba0055f0785a568d84fc446721fc832172",
+      "skillPath": "skills/hono/SKILL.md",
+      "source": "honojs/skills",
+      "sourceType": "github"
+    },
+    "neon-postgres": {
+      "commit": "9c0961b7dfac3754e731f23316cc7dea3d21ff81",
+      "computedHash": "3744f27446fff1188beb7479709af09442e9a6309dd0e940708a8fa8439491c0",
+      "skillPath": "skills/neon-postgres/SKILL.md",
+      "source": "neondatabase/agent-skills",
+      "sourceType": "github"
+    },
     "turso-cloud": {
       "commit": "34ced52fd1bd32e802622126e299cfa886d68441",
       "computedHash": "f8f4c26dd49551b1459694580b2a16d157b5d7edb8b0a8779282ee71ed93080d",

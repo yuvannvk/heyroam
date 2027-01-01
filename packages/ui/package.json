@@ -23,8 +23,10 @@
   "dependencies": {
     "@heyroam/tailwind-config": "*",
     "clsx": "^2.1.1",
-    "react": "19.2.8",
-    "react-dom": "19.2.8",
     "tailwind-merge": "^3.7.3"
+  },
+  "peerDependencies": {
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
   }
 }
