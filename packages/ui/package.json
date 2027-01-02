@@ -22,6 +22,8 @@
   },
   "dependencies": {
     "@heyroam/tailwind-config": "*",
+    "@ui-sdk/core": "0.1.0-beta.26",
+    "@ui-sdk/react": "0.1.0-beta.26",
     "clsx": "^2.1.1",
     "tailwind-merge": "^3.7.3"
   },

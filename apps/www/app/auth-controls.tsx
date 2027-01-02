@@ -1,18 +1,35 @@
-import { SignInButton, SignUpButton, Show, UserButton } from "@clerk/nextjs";
+"use client";
+
+import { Show, UserButton } from "@clerk/nextjs";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Suspense } from "react";
 import { Button } from "@repo/ui/button";
+
+function SignedOutControls() {
+  const pathname = usePathname();
+  const onAuthPage = pathname?.startsWith("/sign-");
+
+  return (
+    <Show when="signed-out">
+      {onAuthPage ? null : (
+        <>
+          <Button variant="secondary" size="sm" render={<Link href="/sign-in" />}>
+            Sign in
+          </Button>
+          <Button size="sm" render={<Link href="/sign-up" />}>
+            Sign up
+          </Button>
+        </>
+      )}
+    </Show>
+  );
+}
 
 export function AuthControls() {
   return (
     <Suspense fallback={null}>
-      <Show when="signed-out">
-        <SignInButton mode="modal">
-          <Button variant="secondary">Sign in</Button>
-        </SignInButton>
-        <SignUpButton mode="modal">
-          <Button>Sign up</Button>
-        </SignUpButton>
-      </Show>
+      <SignedOutControls />
       <Show when="signed-in">
         <UserButton />
       </Show>
